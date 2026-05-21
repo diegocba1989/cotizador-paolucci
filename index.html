@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0A0A0A">
+<title>Cotizador Paolucci Racing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rojo: #D50000;
+  --rojo-oscuro: #9B0000;
+  --rojo-brillante: #FF1A1A;
+  --negro: #0A0A0A;
+  --negro-card: #141414;
+  --negro-borde: #242424;
+  --gris-oscuro: #1C1C1C;
+  --gris-medio: #2A2A2A;
+  --gris-claro: #666;
+  --blanco: #FFFFFF;
+  --blanco-suave: #EEEEEE;
+  --amarillo: #FFD600;
+  --verde-wa: #25D366;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+html,body{
+  background:var(--negro);
+  color:var(--blanco);
+  font-family:'Barlow',sans-serif;
+  min-height:100vh;
+  overscroll-behavior:none;
+}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,#0A0A0A 0%,#1a0000 60%,#0A0A0A 100%);
+  border-bottom:3px solid var(--rojo);
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 4px 24px rgba(213,0,0,.35);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;gap:12px;max-width:1200px;margin:0 auto;
+}
+.logo-area{display:flex;align-items:center;gap:10px;}
+.logo-hex{
+  width:44px;height:44px;flex-shrink:0;
+  background:var(--rojo);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 0px transparent)}50%{filter:drop-shadow(0 0 8px rgba(213,0,0,.8))}}
+.logo-text h1{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2.5px;line-height:1;}
+.logo-text p{font-size:9px;color:var(--rojo);letter-spacing:3px;font-weight:700;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;}
+.header-badge{
+  background:var(--rojo);font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;color:#fff;
+  padding:4px 10px;clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);
+  white-space:nowrap;
+}
+
+/* ── BUSCADOR ── */
+.search-section{
+  padding:14px 16px 0;max-width:1200px;margin:0 auto;
+  display:flex;flex-direction:column;gap:10px;
+}
+.search-wrap{position:relative;}
+.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gris-claro);width:17px;height:17px;}
+#searchInput{
+  width:100%;background:var(--negro-card);border:1.5px solid var(--negro-borde);
+  border-radius:8px;color:var(--blanco);font-family:'Barlow',sans-serif;font-size:15px;
+  padding:12px 14px 12px 42px;outline:none;transition:border-color .2s;
+}
+#searchInput:focus{border-color:var(--rojo);}
+#searchInput::placeholder{color:var(--gris-claro);}
+.filter-row{display:flex;gap:8px;}
+.filter-select{
+  flex:1;background:var(--negro-card);border:1.5px solid var(--negro-borde);
+  border-radius:8px;color:var(--blanco);font-family:'Barlow',sans-serif;
+  font-size:14px;padding:10px 12px;outline:none;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
+}
+.filter-select option{background:var(--negro-card);}
+
+/* ── TABS ── */
+.tabs-section{
+  padding:12px 16px 0;max-width:1200px;margin:0 auto;
+  overflow-x:auto;display:flex;gap:6px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.tabs-section::-webkit-scrollbar{display:none;}
+.tab-btn{
+  background:var(--negro-card);border:1.5px solid var(--negro-borde);
+  color:var(--gris-claro);font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 14px;border-radius:4px;cursor:pointer;transition:all .18s;
+  white-space:nowrap;clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);
+  -webkit-user-select:none;user-select:none;
+}
+.tab-btn.active{background:var(--rojo);border-color:var(--rojo);color:#fff;}
+
+/* ── SECTION HEADER ── */
+.section-bar{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px 8px;max-width:1200px;margin:0 auto;
+}
+.section-bar h2{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;}
+.count-pill{
+  background:var(--gris-medio);color:var(--gris-claro);
+  font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;
+}
+
+/* ── PRODUCT CARDS (mobile-first) ── */
+.products-wrap{
+  padding:0 12px;max-width:1200px;margin:0 auto;
+  display:flex;flex-direction:column;gap:0;
+}
+
+.cat-header{
+  background:linear-gradient(90deg,var(--rojo-oscuro),var(--gris-oscuro));
+  padding:8px 14px;margin-top:10px;border-radius:6px 6px 0 0;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:#fff;
+  display:flex;align-items:center;gap:7px;
+}
+.cat-header::before{
+  content:'';width:5px;height:5px;background:var(--rojo-brillante);
+  border-radius:50%;box-shadow:0 0 5px var(--rojo);flex-shrink:0;
+}
+
+/* Card */
+.prod-card{
+  background:var(--negro-card);
+  border-left:1px solid var(--negro-borde);
+  border-right:1px solid var(--negro-borde);
+  border-bottom:1px solid var(--negro-borde);
+  padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+  transition:background .15s;
+}
+.prod-card:last-child{border-radius:0 0 6px 6px;}
+.prod-card:active{background:rgba(213,0,0,.07);}
+
+.card-info{flex:1;min-width:0;}
+.card-cod{
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  color:var(--rojo);letter-spacing:.5px;margin-bottom:2px;
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+}
+.card-desc{
+  font-size:13px;color:var(--blanco-suave);line-height:1.3;margin-bottom:5px;
+}
+.card-prices{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.price-comercio{
+  font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--blanco);
+}
+.price-sug{
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--gris-claro);
+}
+.price-label{font-size:9px;color:var(--gris-claro);font-weight:600;letter-spacing:1px;}
+
+.inox-tag{
+  background:rgba(255,214,0,.12);color:var(--amarillo);font-size:8px;font-weight:700;
+  padding:1px 5px;border-radius:2px;border:1px solid rgba(255,214,0,.3);
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;white-space:nowrap;
+}
+.nuevo-tag{
+  background:rgba(213,0,0,.15);color:var(--rojo-brillante);font-size:8px;font-weight:700;
+  padding:1px 5px;border-radius:2px;border:1px solid rgba(213,0,0,.3);
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;white-space:nowrap;
+}
+
+/* Qty control */
+.qty-control{
+  display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;
+}
+.qty-btns{display:flex;align-items:center;gap:0;}
+.qty-btn{
+  width:32px;height:32px;background:var(--gris-oscuro);border:1.5px solid var(--negro-borde);
+  color:var(--blanco);font-size:18px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;line-height:1;font-family:'Barlow',sans-serif;
+  -webkit-user-select:none;user-select:none;
+}
+.qty-btn:first-child{border-radius:6px 0 0 6px;}
+.qty-btn:last-child{border-radius:0 6px 6px 0;}
+.qty-btn:active{background:var(--rojo);}
+.qty-num{
+  width:36px;height:32px;background:var(--gris-oscuro);border-top:1.5px solid var(--negro-borde);
+  border-bottom:1.5px solid var(--negro-borde);color:var(--blanco);
+  font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;
+  text-align:center;outline:none;border-left:none;border-right:none;
+  -moz-appearance:textfield;
+}
+.qty-num::-webkit-inner-spin-button,.qty-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+.qty-sub{
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+  color:var(--amarillo);min-height:16px;text-align:center;
+}
+
+.empty-state{
+  text-align:center;padding:48px 24px;color:var(--gris-claro);font-size:14px;
+  background:var(--negro-card);border:1px solid var(--negro-borde);border-radius:6px;
+}
+
+/* ── CARRITO FLOTANTE (mobile) ── */
+.cart-fab{
+  display:none;
+  position:fixed;bottom:20px;right:16px;z-index:60;
+  background:var(--rojo);color:#fff;
+  width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
+  box-shadow:0 4px 20px rgba(213,0,0,.5);
+  align-items:center;justify-content:center;flex-direction:column;
+  transition:transform .2s;
+}
+.cart-fab:active{transform:scale(.93);}
+.cart-fab svg{width:26px;height:26px;}
+.cart-fab-badge{
+  position:absolute;top:-4px;right:-4px;background:var(--amarillo);color:#000;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+  min-width:20px;height:20px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px;
+}
+
+/* ── DRAWER DEL CARRITO (mobile) ── */
+.cart-drawer-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:70;
+  backdrop-filter:blur(4px);
+}
+.cart-drawer-overlay.open{display:block;}
+.cart-drawer{
+  position:fixed;bottom:0;left:0;right:0;z-index:80;
+  background:var(--negro-card);border-top:3px solid var(--rojo);
+  border-radius:18px 18px 0 0;
+  max-height:88vh;display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.cart-drawer.open{transform:translateY(0);}
+.drawer-handle{
+  width:40px;height:4px;background:var(--gris-claro);border-radius:2px;
+  margin:10px auto 0;
+}
+.drawer-header{
+  background:linear-gradient(135deg,var(--rojo-oscuro),var(--rojo));
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+  margin-top:6px;
+}
+.drawer-header h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;}
+.drawer-close{
+  background:rgba(255,255,255,.15);border:none;color:#fff;
+  width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.drawer-body{
+  flex:1;overflow-y:auto;padding:12px 16px;
+  scrollbar-width:thin;scrollbar-color:var(--rojo) transparent;
+}
+.drawer-empty{text-align:center;padding:28px 0;color:var(--gris-claro);font-size:13px;}
+
+/* Items del carrito */
+.cart-item{
+  display:flex;align-items:center;gap:10px;padding:10px 0;
+  border-bottom:1px solid var(--negro-borde);animation:slideIn .2s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cart-item:last-child{border-bottom:none;}
+.ci-info{flex:1;min-width:0;}
+.ci-cod{font-size:10px;color:var(--rojo);font-family:'Barlow Condensed',sans-serif;font-weight:700;}
+.ci-desc{font-size:12px;color:var(--blanco-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-qty{font-size:11px;color:var(--gris-claro);}
+.ci-price{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--amarillo);white-space:nowrap;}
+.ci-remove{
+  background:none;border:none;color:var(--gris-claro);cursor:pointer;
+  font-size:20px;padding:2px 4px;line-height:1;flex-shrink:0;
+  transition:color .15s;
+}
+.ci-remove:active{color:var(--rojo);}
+
+/* Total drawer */
+.drawer-total{
+  background:var(--gris-oscuro);border-top:2px solid var(--rojo);
+  padding:14px 16px;
+}
+.drawer-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.drawer-total-label{font-size:11px;color:var(--gris-claro);font-weight:600;letter-spacing:.5px;}
+.drawer-total-val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;}
+.drawer-grand-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gris-claro);text-transform:uppercase;}
+.drawer-grand-amount{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:var(--rojo-brillante);text-shadow:0 0 16px rgba(213,0,0,.4);}
+
+/* Botones acción drawer */
+.drawer-actions{padding:12px 16px 20px;display:flex;flex-direction:column;gap:8px;}
+
+/* ── SIDEBAR DESKTOP ── */
+.desktop-sidebar{display:none;}
+
+/* ── BOTONES ── */
+.btn-primary{
+  background:var(--rojo);color:#fff;border:none;border-radius:8px;
+  padding:14px 18px;font-family:'Barlow Condensed',sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+}
+.btn-primary:active{background:var(--rojo-brillante);transform:scale(.98);}
+.btn-secondary{
+  background:transparent;color:var(--gris-claro);border:1.5px solid var(--negro-borde);
+  border-radius:8px;padding:12px 18px;font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+}
+.btn-secondary:active{border-color:var(--rojo);color:var(--blanco);}
+.btn-whatsapp{
+  background:var(--verde-wa);color:#fff;border:none;border-radius:8px;
+  padding:14px 18px;font-family:'Barlow Condensed',sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+}
+.btn-whatsapp:active{background:#1ebe5d;transform:scale(.98);}
+
+/* ── MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;
+  align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--negro-card);border:1px solid var(--negro-borde);
+  border-top:3px solid var(--rojo);border-radius:16px 16px 0 0;
+  padding:24px 20px 32px;width:100%;max-height:90vh;overflow-y:auto;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal h2{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--gris-claro);letter-spacing:.5px;margin-bottom:18px;}
+.modal-form label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--gris-claro);text-transform:uppercase;margin-bottom:5px;margin-top:14px;}
+.modal-form input,.modal-form textarea{
+  width:100%;background:var(--gris-oscuro);border:1.5px solid var(--negro-borde);
+  border-radius:7px;color:var(--blanco);font-family:'Barlow',sans-serif;
+  font-size:15px;padding:12px 14px;outline:none;transition:border-color .2s;
+}
+.modal-form input:focus,.modal-form textarea:focus{border-color:var(--rojo);}
+.modal-form textarea{resize:vertical;min-height:70px;}
+.modal-btns{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
+
+/* Printable */
+.printable{display:none;font-family:'Barlow',sans-serif;}
+@media print{
+  body>*:not(.printable){display:none!important;}
+  .printable{display:block!important;}
+  .print-header{margin-bottom:24px;}
+  .print-table{width:100%;border-collapse:collapse;margin-top:12px;}
+  .print-table th{background:#D50000;color:#fff;padding:8px 10px;text-align:left;font-size:11px;}
+  .print-table td{padding:7px 10px;border-bottom:1px solid #eee;font-size:12px;}
+  .print-total{margin-top:16px;text-align:right;font-size:18px;font-weight:700;}
+}
+
+/* Bottom padding so FAB doesn't cover last card */
+.bottom-space{height:90px;}
+
+/* ── DESKTOP (≥768px) ── */
+@media(min-width:768px){
+  .cart-fab{display:none!important;}
+  .cart-drawer-overlay,.cart-drawer{display:none!important;}
+
+  .search-section{flex-direction:row;align-items:center;}
+  .search-wrap{flex:1;}
+  .filter-row{flex-shrink:0;width:auto;}
+  .filter-select{width:160px;}
+
+  .main-wrap{
+    display:grid;grid-template-columns:1fr 320px;gap:20px;
+    max-width:1200px;margin:0 auto;padding:0 20px;align-items:start;
+  }
+  .desktop-sidebar{
+    display:block;position:sticky;top:80px;
+  }
+  .sidebar-card{
+    background:var(--negro-card);border:1px solid var(--negro-borde);
+    border-radius:8px;overflow:hidden;margin-bottom:14px;
+  }
+  .sidebar-card-head{
+    background:linear-gradient(135deg,var(--rojo-oscuro),var(--rojo));
+    padding:13px 16px;display:flex;align-items:center;gap:9px;
+  }
+  .sidebar-card-head h3{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;}
+  .sidebar-items{max-height:240px;overflow-y:auto;padding:12px 14px;scrollbar-width:thin;scrollbar-color:var(--rojo) transparent;}
+  .sidebar-empty{text-align:center;padding:22px 0;color:var(--gris-claro);font-size:13px;}
+  .sidebar-summary{padding:10px 14px;border-top:1px solid var(--negro-borde);}
+  .summary-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--negro-borde);}
+  .summary-row:last-child{border-bottom:none;}
+  .summary-label{font-size:12px;color:var(--gris-claro);font-weight:600;}
+  .summary-val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;}
+  .sidebar-total{background:var(--gris-oscuro);border-top:2px solid var(--rojo);padding:14px 16px;}
+  .sidebar-total-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:var(--gris-claro);text-transform:uppercase;margin-bottom:2px;}
+  .sidebar-total-amount{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;color:var(--rojo-brillante);}
+  .sidebar-actions{display:flex;flex-direction:column;gap:8px;}
+  .sidebar-actions .btn-primary,.sidebar-actions .btn-secondary,.sidebar-actions .btn-whatsapp{
+    clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);border-radius:0;
+  }
+
+  /* Desktop table layout */
+  .prod-card{padding:9px 14px;}
+  .products-wrap{padding:0 20px 0 0;}
+  .bottom-space{height:24px;}
+
+  .modal-overlay{align-items:center;}
+  .modal{border-radius:12px;max-width:520px;padding:28px 28px 28px;}
+  .modal-btns{flex-direction:row;}
+  .modal-btns .btn-primary{flex:1;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-hex">PR</div>
+      <div class="logo-text">
+        <h1>PAOLUCCI RACING</h1>
+        <p>Cotizador · Comercios · Marzo 2026</p>
+      </div>
+    </div>
+    <div class="header-badge">+35/40%</div>
+  </div>
+</header>
+
+<!-- BUSCAR -->
+<div class="search-section">
+  <div class="search-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+    <input type="search" id="searchInput" placeholder="Buscar modelo, código...">
+  </div>
+  <div class="filter-row">
+    <select class="filter-select" id="filterMarca">
+      <option value="">Todas las marcas</option>
+    </select>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-section" id="tabsWrap"></div>
+
+<!-- SECTION BAR -->
+<div class="section-bar">
+  <h2>Productos</h2>
+  <span class="count-pill" id="productCount">0 items</span>
+</div>
+
+<!-- MAIN WRAP (desktop grid) -->
+<div class="main-wrap" id="mainWrap">
+  <!-- PRODUCTOS -->
+  <div class="products-col">
+    <div class="products-wrap" id="productsWrap"></div>
+    <div class="bottom-space"></div>
+  </div>
+
+  <!-- SIDEBAR DESKTOP -->
+  <div class="desktop-sidebar" id="desktopSidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-card-head">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg>
+        <h3>Tu Cotización</h3>
+      </div>
+      <div class="sidebar-items" id="sidebarItems">
+        <div class="sidebar-empty">Agregá productos con los botones + / −</div>
+      </div>
+      <div class="sidebar-summary" id="sidebarSummary" style="display:none">
+        <div class="summary-row"><span class="summary-label">Unidades</span><span class="summary-val" id="deskSumUnits">0</span></div>
+        <div class="summary-row"><span class="summary-label">Total comercio</span><span class="summary-val" id="deskSumTotal">$0</span></div>
+      </div>
+      <div class="sidebar-total">
+        <div class="sidebar-total-label">Total a Pagar</div>
+        <div class="sidebar-total-amount" id="deskGrandTotal">$0</div>
+      </div>
+    </div>
+    <div class="sidebar-actions">
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Enviar Pedido por WhatsApp
+      </button>
+      <button class="btn-primary" onclick="openModal()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Generar Cotización
+      </button>
+      <button class="btn-secondary" onclick="printQuote()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimir / PDF
+      </button>
+      <button class="btn-secondary" onclick="clearAll()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        Limpiar Todo
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FAB CARRITO (mobile) -->
+<button class="cart-fab" id="cartFab" onclick="openDrawer()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  <span class="cart-fab-badge" id="fabBadge">0</span>
+</button>
+
+<!-- OVERLAY DRAWER -->
+<div class="cart-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- DRAWER CARRITO (mobile) -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-header">
+    <h3>Tu Cotización</h3>
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div class="drawer-empty">Agregá productos con los botones + / −</div>
+  </div>
+  <div class="drawer-total">
+    <div class="drawer-total-row"><span class="drawer-total-label">Unidades</span><span class="drawer-total-val" id="mobSumUnits">0</span></div>
+    <div class="drawer-total-row"><span class="drawer-total-label">Total comercio</span><span class="drawer-total-val" id="mobSumTotal">$0</span></div>
+    <div class="drawer-grand-label">Total a Pagar</div>
+    <div class="drawer-grand-amount" id="mobGrandTotal">$0</div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn-whatsapp" onclick="sendWhatsApp()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Enviar Pedido por WhatsApp
+    </button>
+    <button class="btn-primary" onclick="openModal()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Generar Cotización
+    </button>
+    <button class="btn-secondary" onclick="clearAll();closeDrawer();">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      Limpiar Todo
+    </button>
+  </div>
+</div>
+
+<!-- MODAL COTIZACIÓN -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>Generar Cotización</h2>
+    <div class="modal-sub">Completá los datos del comercio</div>
+    <div class="modal-form">
+      <label>Nombre del Comercio</label>
+      <input type="text" id="mNombre" placeholder="Ej: Racing Store">
+      <label>Contacto / Responsable</label>
+      <input type="text" id="mContacto" placeholder="Ej: Juan García">
+      <label>Teléfono / WhatsApp</label>
+      <input type="tel" id="mTel" placeholder="Ej: +54 11 1234-5678">
+      <label>Notas adicionales</label>
+      <textarea id="mNotas" placeholder="Condiciones de pago, entrega, etc..."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="downloadTxt()">Descargar Cotización</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="printable" id="printArea"></div>
+
+<script>
+// ── DATA ──
+const PRODUCTS = [
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM110OP",desc:"ESCAPE ORIGINAL PAOLUCCI 110 POTENCIADO SILENT GUNS CROMADO",precio:89066.54,sugerido:120239.83},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM110OP-P",desc:"ESCAPE ORIG. PAOLUCCI 110 POTENCIADO SILENT GUNS PINTADO NEGRO",precio:75000,sugerido:101250,nuevo:true},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM150ORX",desc:"ESCAPE ORIGINAL PAOLUCCI 150 RX POTENCIADO SILENT GUNS CROMADO",precio:96955.62,sugerido:130890.08},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM150ORX-P",desc:"ESCAPE ORIG. PAOLUCCI 150 RX POTENCIADO SILENT GUNS PINTADO NEGRO",precio:81956,sugerido:110640.6,nuevo:true},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM150OCG",desc:"ESCAPE ORIGINAL PAOLUCCI CG 150 POTENCIADO SILENT GUNS CROMADO",precio:91649,sugerido:123726.15},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM150OCG-P",desc:"ESCAPE ORIG. PAOLUCCI CG 150 POTENCIADO SILENT GUNS PINTADO NEGRO",precio:78649,sugerido:106176.15,nuevo:true},
+  {cat:"PWR LÍNEA ECONÓMICA",cod:"EM110PWR12-D",desc:"ESCAPE PWR CROMO LINEA ECONOMICA PAOLUCCI (MISMA COMPATIBILIDAD QUE 110ST1)",precio:59200.71,sugerido:79920.96},
+  {cat:"PWR LÍNEA ECONÓMICA",cod:"EM150CGPWR12-D",desc:"ESCAPE PWR ECONOMICO PARA TITAN",precio:69377.77,sugerido:93659.98},
+  {cat:"PWR LÍNEA ECONÓMICA",cod:"EM150RXPWR12-D",desc:"ESCAPE PWR ECONOMICO PARA VARILLEROS",precio:69377.77,sugerido:93659.98},
+  {cat:"KITS DE POTENCIACIÓN",cod:"KIT110-01",desc:"KIT 110 POTENCIADO – CODO ADMISION + FILTRO + CARBURADOR",precio:99900,sugerido:137500,nuevo:true},
+  {cat:"HONDA",cod:"EM110P12-D",desc:"ESCAPE 110 STAGE1 CROMO PAOLUCCI COMPETICION",precio:98124.3,sugerido:132467.8},
+  {cat:"HONDA",cod:"EM110P13-SAZ",desc:"ESCAPE 110 STAGE1 STYLE",precio:106562,sugerido:143858.7,nuevo:true},
+  {cat:"HONDA",cod:"EM110P12-C+140",desc:"PAOLUCCI 110CC LIBRE +140CC ST1 CROMO",precio:99995.92,sugerido:134994.49},
+  {cat:"HONDA",cod:"EM110P22-D",desc:"PAOLUCCI 110CC ST2 CROMO",precio:111525.28,sugerido:150559.13},
+  {cat:"HONDA",cod:"EM110P23-SAZ",desc:"PAOLUCCI 110CC ST2 STYLE",precio:121118.85,sugerido:163510.45},
+  {cat:"HONDA",cod:"EM110P24-IAZ",desc:"PAOLUCCI 110CC ST2 INOXIDABLE STYLE",precio:130785.47,sugerido:176560.38,inox:true},
+  {cat:"HONDA",cod:"EM110WAVES22-D",desc:"HONDA WAVE S 110CC ST2 CROMO",precio:111525.28,sugerido:150559.13},
+  {cat:"HONDA",cod:"EM110WAVES23-SAZ",desc:"HONDA WAVE S 110CC ST2 STYLE",precio:121118.85,sugerido:163510.45},
+  {cat:"HONDA",cod:"EM125HBIZ22-D",desc:"HONDA BIZ 125CC ST2 CROMO",precio:111815.7,sugerido:150951.19},
+  {cat:"HONDA",cod:"EM125HCBF32-D",desc:"HONDA CB 125F ST3 CROMO",precio:127515.12,sugerido:172145.41},
+  {cat:"HONDA",cod:"EM125HCBF33-SAZ",desc:"HONDA CB 125F ST3 STYLE",precio:145256.36,sugerido:196096.08},
+  {cat:"HONDA",cod:"EM150GLH22-D",desc:"HONDA GLH 150CC ST2 CROMO MOD 2024 INCLUSIVE",precio:117137.64,sugerido:158135.81},
+  {cat:"HONDA",cod:"EM150GLH32-D",desc:"HONDA GLH 150CC ST3 CROMO MOD 2024 INCLUSIVE",precio:135329.44,sugerido:182694.75},
+  {cat:"HONDA",cod:"EM150GLH2522-D",desc:"HONDA GLH 150CC ST2 CROMO MOD 2025",precio:119138,sugerido:160836.3,nuevo:true},
+  {cat:"HONDA",cod:"EM150GLH2532-D",desc:"HONDA GLH 150CC ST3 CROMO MOD 2025",precio:137329,sugerido:185394.15,nuevo:true},
+  {cat:"HONDA",cod:"EM150GLH2523-SAZ",desc:"HONDA GLH 150CC ST2 MOD 2025 STYLE",precio:134224,sugerido:181202.4,nuevo:true},
+  {cat:"HONDA",cod:"EM150GLH2533-SAZ",desc:"HONDA GLH 150CC ST3 MOD 2025 STYLE",precio:161198,sugerido:217617.3,nuevo:true},
+  {cat:"HONDA",cod:"EM150CG12-D",desc:"HONDA CG TITAN 150CC ST1 CROMO",precio:105538.86,sugerido:142477.46},
+  {cat:"HONDA",cod:"EM150CG22-D",desc:"HONDA CG TITAN 150CC ST2 CROMO",precio:118946.12,sugerido:160577.26},
+  {cat:"HONDA",cod:"EM150CG23-SAZ",desc:"HONDA CG TITAN 150CC ST2 STYLE",precio:133223.93,sugerido:179852.31},
+  {cat:"HONDA",cod:"EM150CG23-C+200AZ",desc:"HONDA CG TITAN 150CC (LIBRE+200) ST2 STYLE",precio:137968.99,sugerido:186258.13},
+  {cat:"HONDA",cod:"EM150CGESD32-D",desc:"HONDA CG TITAN ESD 150CC ST3 CROMO",precio:145620.87,sugerido:196588.18},
+  {cat:"HONDA",cod:"EM150NEWCG32-D",desc:"HONDA NEW CG TITAN 150CC ST3 CROMO",precio:145620.87,sugerido:196588.18},
+  {cat:"HONDA",cod:"EM150NEWCG33-SAZ",desc:"HONDA NEW CG TITAN 150CC ST3 STYLE",precio:160197.97,sugerido:216267.27},
+  {cat:"HONDA",cod:"EM150CG24-IAZ",desc:"HONDA CG TITAN 150CC ST2 INOX STYLE",precio:137393.67,sugerido:185481.46,inox:true},
+  {cat:"HONDA",cod:"EM150CG-PIC",desc:"HONDA TITAN ESD/NEW PICADAS",precio:77617.9,sugerido:104784.16},
+  {cat:"HONDA",cod:"EM150XR22-DDOWN",desc:"HONDA XR 150CC POR ABAJO ST2 CROMO",precio:122408.72,sugerido:165251.78},
+  {cat:"HONDA",cod:"EM150XR22-DUP",desc:"HONDA XR 150CC POR ARRIBA ST2 CROMO",precio:159012.07,sugerido:214666.29},
+  {cat:"HONDA",cod:"EM150XR23-SUPAZ",desc:"HONDA XR 150CC POR ARRIBA ST2 STYLE",precio:174097.17,sugerido:235031.18},
+  {cat:"HONDA",cod:"EM190CB22-D",desc:"HONDA CB 190CC ST2 CROMO",precio:145392.69,sugerido:196280.13},
+  {cat:"HONDA",cod:"EM250CBX22-D",desc:"HONDA TWISTER CBX 250CC ST2 CROMO",precio:145392.69,sugerido:196280.13},
+  {cat:"HONDA",cod:"EM250CBX23-SAZ",desc:"HONDA TWISTER CBX 250CC ST2 STYLE",precio:155235.8,sugerido:209568.33},
+  {cat:"HONDA",cod:"EM250CBX32-D",desc:"HONDA TWISTER CBX 250CC ST3 CROMO",precio:165947.46,sugerido:224029.06},
+  {cat:"HONDA",cod:"EM250CBX33-SAZ",desc:"HONDA TWISTER CBX 250CC ST3 STYLE",precio:174725.45,sugerido:235879.35},
+  {cat:"HONDA",cod:"EM250CBX23-C+290RO",desc:"HONDA TWISTER CBX 250CC (LIBRE +290CC) ST2 STYLE",precio:177376.82,sugerido:239458.7},
+  {cat:"HONDA",cod:"EM250CBX-PIC",desc:"HONDA TWISTER CBX 250CC CORTO PICADAS CROMO",precio:88484.41,sugerido:119453.95},
+  {cat:"HONDA",cod:"EM250NEWCB22-D",desc:"HONDA NEW TWISTER CB 250CC ST2 CROMO",precio:148629.79,sugerido:200650.22},
+  {cat:"HONDA",cod:"EM250NEWCB32-D",desc:"HONDA NEW TWISTER CB 250CC ST3 CROMO",precio:174487.13,sugerido:235557.62},
+  {cat:"HONDA",cod:"EM250NEWCB33-SAZ",desc:"HONDA NEW TWISTER CB 250CC ST3 STYLE",precio:183145.96,sugerido:247247.05},
+  {cat:"HONDA",cod:"EM250TXR22-DDOWN",desc:"HONDA XR TORNADO 250CC POR ABAJO ST2 CROMO",precio:157242.19,sugerido:212276.96},
+  {cat:"HONDA",cod:"EM250TXR22-DUP",desc:"HONDA XR TORNADO 250CC POR ARRIBA ST2 CROMO",precio:200706.2,sugerido:270953.37},
+  {cat:"HONDA",cod:"EM250TXR23-SUPAZ",desc:"HONDA XR TORNADO 250CC POR ARRIBA ST2 STYLE",precio:225423.01,sugerido:304321.06},
+  {cat:"HONDA",cod:"EM250TXR23-C+290RO",desc:"HONDA XR TORNADO 250CC POR ABAJO (+290) ST2 STYLE",precio:177376.82,sugerido:239458.7},
+  {cat:"HONDA",cod:"EM300NEWCB22-D",desc:"ESCAPE HONDA CB 300CC CROMO STAGE2",precio:188701.18,sugerido:254746.59},
+  {cat:"HONDA",cod:"EM300TXR22-DDOWN",desc:"HONDA XR TORNADO 300CC POR ABAJO ST2 CROMO",precio:210511.02,sugerido:284189.88},
+  {cat:"HONDA",cod:"EM300TXR23-SDOWNAZ",desc:"HONDA XR TORNADO 300CC POR ABAJO ST2 STYLE AZUL",precio:242087.72,sugerido:326818.42},
+  {cat:"HONDA",cod:"EM300TXR22-DUP",desc:"HONDA XR TORNADO 300CC POR ARRIBA ST2 CROMO",precio:212940.62,sugerido:287469.83},
+  {cat:"HONDA",cod:"EM300TXR23-SUPAZ",desc:"HONDA XR TORNADO 300CC POR ARRIBA ST2 STYLE",precio:238956.69,sugerido:322591.53},
+  {cat:"HONDA",cod:"EM400HFALCON33-SAZ",desc:"HONDA FALCON 400CC ST3 STYLE",precio:249365.5,sugerido:336643.42},
+  {cat:"HONDA",cod:"EM230CRF24-CGR",desc:"CRF 230 INOX COMPETICION STAGE 2 GRIS ★ A pedido – demora 30 días",precio:284746.81,sugerido:384408.19,inox:true},
+  {cat:"VARILLEROS",cod:"EM150RX12-D",desc:"ZANELLA RX 150CC ST1 CROMO (VARILLERO)",precio:102937.14,sugerido:138965.14},
+  {cat:"VARILLEROS",cod:"EM150RX22-D",desc:"ZANELLA RX 150CC ST2 CROMO (VARILLERO)",precio:118946.12,sugerido:160577.26},
+  {cat:"VARILLEROS",cod:"EM150RX23-SAZ",desc:"ZANELLA RX 150CC ST2 STYLE (VARILLERO)",precio:133223.93,sugerido:179852.31},
+  {cat:"VARILLEROS",cod:"EM150RX23-C+200AZ",desc:"ZANELLA RX 150CC (LIBRE +200) ST2 STYLE (VARILLERO)",precio:137968.99,sugerido:186258.13},
+  {cat:"VARILLEROS",cod:"EM150RX32-D",desc:"ZANELLA RX 150CC ST3 CROMO (VARILLERO)",precio:145620.87,sugerido:196588.18},
+  {cat:"VARILLEROS",cod:"EM150RX33-SAZ",desc:"ZANELLA RX 150CC ST3 STYLE (VARILLERO)",precio:160197.97,sugerido:216267.27},
+  {cat:"VARILLEROS",cod:"EM150RX24-IAZ",desc:"ZANELLA RX 150CC ST2 INOX STYLE",precio:141395.43,sugerido:190883.83,inox:true},
+  {cat:"VARILLEROS",cod:"EM150BRX12-D",desc:"VARILLERO CON BALANCEADOR STAGE 1",precio:95644.26,sugerido:129119.76},
+  {cat:"VARILLEROS",cod:"EM150BRX22-D",desc:"VARILLERO CON BALANCEADOR STAGE 2",precio:110519.04,sugerido:149200.7},
+  {cat:"VARILLEROS",cod:"EM150BRX32-D",desc:"VARILLERO CON BALANCEADOR STAGE 3",precio:135303.95,sugerido:182660.33},
+  {cat:"YAMAHA",cod:"EM110NCRYPTON22-D",desc:"YAMAHA NEW CRYPTON 110CC ST2 CROMO",precio:103120.92,sugerido:139213.25},
+  {cat:"YAMAHA",cod:"EM110NCRYPTON23-SAZ",desc:"YAMAHA NEW CRYPTON 110CC ST2 STYLE",precio:111991.54,sugerido:151188.58},
+  {cat:"YAMAHA",cod:"EM125XTZ22-DDOWN",desc:"YAMAHA XTZ 125CC POR ABAJO ST2 CROMO",precio:113736.33,sugerido:153544.04},
+  {cat:"YAMAHA",cod:"EM125XTZ22-DUP",desc:"YAMAHA XTZ 125CC POR ARRIBA ST2 CROMO",precio:137772.46,sugerido:185992.83},
+  {cat:"YAMAHA",cod:"EM125XTZ23-SUPAZ",desc:"YAMAHA XTZ 125CC POR ARRIBA ST2 STYLE",precio:155870.87,sugerido:210425.68},
+  {cat:"YAMAHA",cod:"EM125YBR12-D",desc:"YAMAHA YBR 125CC ST1 CROMO",precio:83943.76,sugerido:113324.07},
+  {cat:"YAMAHA",cod:"EM125YBR22-D",desc:"YAMAHA YBR 125CC ST2 CROMO",precio:119526.32,sugerido:161360.53},
+  {cat:"YAMAHA",cod:"EM150FZFI22-D",desc:"YAMAHA FZ 2.0 ST2 CROMO",precio:137329.65,sugerido:185395.02},
+  {cat:"YAMAHA",cod:"EM150FZFI32-D",desc:"YAMAHA FZ 2.0 ST3 CROMO",precio:150533.82,sugerido:203220.66},
+  {cat:"YAMAHA",cod:"EM160FZ1622-D",desc:"YAMAHA FZ16 ST2 CROMO",precio:133518.68,sugerido:180250.22},
+  {cat:"YAMAHA",cod:"EM160FZ1632-D",desc:"YAMAHA FZ16 ST3 CROMO",precio:150509.98,sugerido:203188.47},
+  {cat:"YAMAHA",cod:"EM250FAZER22-D",desc:"YAMAHA FAZER 250CC ST2 CROMO",precio:143664.35,sugerido:193946.88},
+  {cat:"YAMAHA",cod:"EM250FZ2522-D",desc:"YAMAHA FZ 25 ST2 CROMO",precio:143664.35,sugerido:193946.88},
+  {cat:"YAMAHA",cod:"EM250FZ2523-SAZ",desc:"YAMAHA FZ25 ST2 STYLE",precio:156438.92,sugerido:211192.55},
+  {cat:"YAMAHA",cod:"EM250XTZ22-DUP",desc:"YAMAHA XTZ 250CC POR ARRIBA ST2 CROMO",precio:185579.96,sugerido:250532.95},
+  {cat:"YAMAHA",cod:"EM250XTZ22-DDOWN",desc:"YAMAHA XTZ 250CC POR ABAJO ST2 CROMO",precio:145256.36,sugerido:196096.08},
+  {cat:"YAMAHA",cod:"EM250XTZ23-SUPAZ",desc:"YAMAHA XTZ 250CC POR ARRIBA ST2 STYLE",precio:193098.1,sugerido:260682.44},
+  {cat:"YAMAHA",cod:"EM300R334-IAZ",desc:"YAMAHA R3/MT03 DEPORTIVO FULL INOX SILENCIADOR ALUMINIO",precio:520119.5,sugerido:702161.32,inox:true},
+  {cat:"BAJAJ",cod:"EM135ROUSER22-D",desc:"BAJAJ ROUSER 135/125CC ST2 CROMO",precio:116973.43,sugerido:157914.13},
+  {cat:"BAJAJ",cod:"EM150BOXER22-D",desc:"BAJAJ BOXER 150CC STAGE 2 CROMO",precio:116972.39,sugerido:157912.73},
+  {cat:"BAJAJ",cod:"EM160ROUSERNS22-D",desc:"BAJAJ ROUSER NS 160CC ST2 CROMO",precio:130051.77,sugerido:175569.89},
+  {cat:"BAJAJ",cod:"EM150ROUSERP15022-D",desc:"BAJAJ ROUSER P 150CC ST2 CROMO",precio:139154.4,sugerido:187858.43},
+  {cat:"BAJAJ",cod:"EM200ROUSERNS22-D",desc:"BAJAJ ROUSER NS 200 ST2 CROMO",precio:140018.25,sugerido:189024.64},
+  {cat:"BAJAJ",cod:"EM200ROUSERNS32-D",desc:"BAJAJ ROUSER NS 200CC ST3 CROMO",precio:165935.98,sugerido:224013.57},
+  {cat:"BAJAJ",cod:"EM200ROUSERRS22-D",desc:"BAJAJ ROUSER RS 200CC ST2 CROMO (NS200FI)",precio:140018.25,sugerido:189024.64},
+  {cat:"BAJAJ",cod:"EM200ROUSERRS32-D",desc:"BAJAJ ROUSER RS 200CC ST3 CROMO (NS200FI)",precio:165937.28,sugerido:224015.33},
+  {cat:"BAJAJ",cod:"EM400BAJAJDOM33-SAZ",desc:"BAJAJ DOMINAR 400/400 UG – STYLE",precio:257320.13,sugerido:347382.18},
+  {cat:"BAJAJ",cod:"EM400BAJAJDOM32-D",desc:"BAJAJ DOMINAR 400 CROMO",precio:241908.32,sugerido:326576.24},
+  {cat:"BAJAJ",cod:"EM200ROUSERNS24-INA",desc:"BAJAJ ROUSER NS 200 ST2 INOX STYLE",precio:173298.84,sugerido:233953.43,inox:true},
+  {cat:"MOTOMEL",cod:"EM125X3M12-D",desc:"MOTOMEL X3M 125CC ST1 CROMO",precio:100307.44,sugerido:135415.05},
+  {cat:"MOTOMEL",cod:"EM150SKUA22-DSON",desc:"MOTOMEL SKUA 150CC POR ARRIBA SLIP ON ST2 CROMO",precio:110499.22,sugerido:149173.95},
+  {cat:"MOTOMEL",cod:"EM250SKUA22-DSON",desc:"MOTOMEL SKUA 250CC POR ARRIBA SLIP ON ST2 CROMO",precio:119158.06,sugerido:160863.38},
+  {cat:"MOTOMEL",cod:"EM150SKUA22-DUP",desc:"MOTOMEL SKUA 150CC POR ARRIBA FULL SYSTEM ST2 CROMO",precio:137196.3,sugerido:185215},
+  {cat:"MOTOMEL",cod:"EM150SKUA23-SUPAZ",desc:"MOTOMEL SKUA 150CC POR ARRIBA FULL SYSTEM ST2 STYLE",precio:145158.58,sugerido:195964.09},
+  {cat:"MOTOMEL",cod:"EM150SKUA22-DDOWN",desc:"MOTOMEL SKUA 150CC POR ABAJO FULL SYSTEM ST2 CROMO",precio:113736.33,sugerido:153544.04},
+  {cat:"MOTOMEL",cod:"EM150SKUA23-SDOWNAZ",desc:"MOTOMEL SKUA 150CC POR ABAJO FULL SYSTEM ST2 STYLE",precio:119412.23,sugerido:161206.51},
+  {cat:"SUZUKI",cod:"EM150GIXXER22-D",desc:"SUZUKI GIXXER 150CC ST2 CROMO",precio:137328.24,sugerido:185393.13},
+  {cat:"KTM",cod:"EM200KTM24-FSONGR",desc:"KTM 200 FULL INOX",precio:411884.49,sugerido:556044.06,inox:true},
+  {cat:"KTM",cod:"EM390KTMADV24-SONGR",desc:"KTM ADVENTURE 390 SLIP ON ST2 INOX",precio:224238.11,sugerido:302721.45,inox:true},
+  {cat:"KTM",cod:"EM390KTMN24-FSONGR",desc:"KTM NAKED 390 ST2 INOX FULL RACING SBK",precio:485849.24,sugerido:655896.48,inox:true},
+  {cat:"VELOSERIES",cod:"TWSBK",desc:"ESCAPE TWISTER CAMPEON SBK 2022",precio:218440.2,sugerido:294894.27},
+  {cat:"VELOSERIES",cod:"EM650ER6N32-C",desc:"KAWASAKI ER6N CROMO",precio:372515.06,sugerido:502895.33},
+  {cat:"VELOSERIES",cod:"EM290CGTW24-IAZ",desc:"ESCAPE CHASIS VARILLERO/TITAN MOTOR TWISTER PREMIUM FULL INOX DESMONTABLE 3 TRAMOS",precio:288324.25,sugerido:389237.74,inox:true},
+  {cat:"KARTING",cod:"EK110P12-C",desc:"ESCAPE KARTING 110CC ST1 CROMO / DAX 110",precio:92394.34,sugerido:124732.36},
+  {cat:"KARTING",cod:"EK150P12-C/MH",desc:"ESCAPE KARTING 150CC LIBRE (MEJORA MED Y ALTA) CROMO ST1",precio:92488.2,sugerido:124859.07},
+  {cat:"KARTING",cod:"EK150CG23-CAZ",desc:"ESCAPE KARTING 150CC MOTOR CG ALUMINIO ST2",precio:108403.85,sugerido:146345.2},
+  {cat:"KARTING",cod:"EK150KAYAK23-CAZ",desc:"ESCAPE KARTING 150CC MOTOR KAYAK ALUMINIO ST2",precio:108403.85,sugerido:146345.2},
+  {cat:"SILENCIADORES",cod:"S150CG22-D",desc:"SILENCIADOR 150 ST2 CROMO (HASTA 250CC TIPO TITÁN)",precio:83133.77,sugerido:112230.59},
+  {cat:"SILENCIADORES",cod:"S250TW22-D",desc:"SILENCIADOR 250 ST2 CROMO (+250CC TIPO HONDA TWISTER CBX)",precio:95306.6,sugerido:128663.91},
+  {cat:"SILENCIADORES",cod:"S300TOR32-D",desc:"SILENCIADOR 300 ST3 CROMO (+300CC)",precio:109863.8,sugerido:148316.13},
+  {cat:"SILENCIADORES",cod:"S250TW23-SAZ",desc:"SILENCIADOR ST2 STYLE (+250CC TIPO HONDA TWISTER)",precio:108511.17,sugerido:146490.08},
+  {cat:"SILENCIADORES",cod:"S150CG23-SAZ",desc:"SILENCIADOR ST2 STYLE (HASTA 250CC TIPO TITÁN)",precio:96489.6,sugerido:130260.97},
+  {cat:"SILENCIADORES",cod:"S300TOR33-SAZ",desc:"SILENCIADOR ST3 STYLE (+300CC)",precio:120806.46,sugerido:163088.73},
+  {cat:"FILTROS BMB",cod:"MAA0120012",desc:"FILTRO BMB 110",precio:8711.81,sugerido:11760.95},
+  {cat:"FILTROS BMB",cod:"MAA0120027",desc:"FILTRO BMB 150 (TITAN Y VARILLERO)",precio:12802.19,sugerido:17282.96},
+  {cat:"FILTROS BMB",cod:"MAA0120084",desc:"FILTRO BMB 250 – HONDA CB 250 / NEW TWISTER",precio:19290.06,sugerido:26041.58},
+  {cat:"FILTROS BMB",cod:"MAA0120045",desc:"FILTRO BMB 250 – HONDA CBX / CB",precio:17634.85,sugerido:23807.05},
+  {cat:"FILTROS BMB",cod:"MAA0120020",desc:"FILTRO BMB 250 – HONDA TORNADO",precio:16469.67,sugerido:22234.06},
+  {cat:"FILTROS BMB",cod:"MAA0120042",desc:"FILTRO BMB 250 – HONDA XR125L MOD. 2013",precio:19208.77,sugerido:25931.84},
+  {cat:"FILTROS BMB",cod:"MAA0140002",desc:"FILTRO BMB 250 – YAMAHA YBR-125 MOD.00-08",precio:7154.9,sugerido:9659.11},
+  {cat:"FILTROS BMB",cod:"MAA0140003",desc:"FILTRO BMB 250 – YAMAHA YBR 250 / YS 250 / XTZ 250 LANDER",precio:9291.76,sugerido:12543.87},
+  {cat:"FILTROS BMB",cod:"MAA0140006",desc:"FILTRO BMB BAJAJ ROUSER 135",precio:8671.07,sugerido:11705.94},
+  {cat:"FILTROS BMB",cod:"MAA0120033",desc:"FILTRO BMB HONDA FALCON NX400",precio:28993.99,sugerido:39141.89},
+  {cat:"FILTROS BMB",cod:"MAA0120021",desc:"FILTRO BMB HONDA NXR125 BROOS / MOTOMEL SKUA 125/150",precio:14681.81,sugerido:19820.45},
+  {cat:"FILTROS BMB",cod:"MAA0120074",desc:"FILTRO BMB NS 200",precio:20530.16,sugerido:27715.72},
+  {cat:"FILTROS BMB",cod:"MAA0120006",desc:"FILTRO BMB ROUSER 135",precio:11210.02,sugerido:15133.52},
+  {cat:"FILTROS BMB",cod:"MAA0200015",desc:"FILTRO BMB YAMAHA MT-03 MOD.2006-2012 / XT660R",precio:32278.88,sugerido:43576.49},
+  {cat:"ACCESORIOS",cod:"TAPTENAZ",desc:"TAPA ESTIRA CADENA HONDA TORNADO/TWISTER CBX",precio:29037.63,sugerido:39200.8},
+  {cat:"ACCESORIOS",cod:"ABZCOMPCA250",desc:"ABRAZADERA COMPLETA CB250",precio:11088.27,sugerido:14969.17},
+  {cat:"ACCESORIOS",cod:"ABZCOMPTOR",desc:"ABRAZADERA COMPLETA TORNADO",precio:11088.27,sugerido:14969.17},
+  {cat:"ACCESORIOS",cod:"ABZCOMPXTZ",desc:"SOPORTE COMPLETO XTZ",precio:11088.27,sugerido:14969.17},
+  {cat:"ACCESORIOS",cod:"LANA2",desc:"LANA DE VIDRIO STAGE 2 – 0,5 KG",precio:15311.78,sugerido:20670.9},
+  {cat:"ACCESORIOS",cod:"LANA3",desc:"LANA DE VIDRIO STAGE 3 – 1 KG",precio:25539.49,sugerido:34478.32},
+  {cat:"ACCESORIOS",cod:"SOPCOMP110",desc:"SOPORTE COMPLETO 110",precio:6652.96,sugerido:8981.5},
+  {cat:"ACCESORIOS",cod:"SOPCOMPFALCON",desc:"SOPORTE COMPLETO FALCON",precio:6652.96,sugerido:8981.5},
+  {cat:"ACCESORIOS",cod:"SOPCOMPRX150",desc:"SOPORTE COMPLETO RX150",precio:13305.93,sugerido:17963},
+  {cat:"ACCESORIOS",cod:"SOPCOMPTITAN",desc:"SOPORTE COMPLETO TITAN",precio:7761.79,sugerido:10478.42},
+  {cat:"ACCESORIOS",cod:"SOPCOMPTOR290",desc:"SOPORTE COMPLETO TORNADO +290",precio:13305.93,sugerido:17963},
+  {cat:"ACCESORIOS",cod:"SOPCOMPXR150XA",desc:"SOPORTE COMPLETO XR150 POR ABAJO",precio:13305.93,sugerido:17963},
+  {cat:"ACCESORIOS",cod:"SOR02",desc:"SORDINA PAVONADA (NEGRA)",precio:19162.3,sugerido:25869.1},
+  {cat:"ACCESORIOS",cod:"SOR03",desc:"SORDINA TAPA ESTAMPADA PAVONADA",precio:19162.3,sugerido:25869.1},
+  {cat:"ACCESORIOS",cod:"TAPFREPAZ",desc:"TAPA FRENO TORNADO/TWISTER",precio:22873.61,sugerido:30879.37},
+  {cat:"ACCESORIOS",cod:"ARAETPAZ",desc:"ARANDELA EJE TRASERO",precio:20182.6,sugerido:27246.51},
+  {cat:"PUBLICIDAD Y MARKETING",cod:"BANGDE",desc:"BANDERA PAOLUCCI RACING 0,9 x 1,0 MT",precio:11864.45,sugerido:16017.01},
+  {cat:"PUBLICIDAD Y MARKETING",cod:"REMP",desc:"REMERA CALIDAD PREMIUM PAOLUCCI",precio:15862.47,sugerido:21414.33},
+  {cat:"PUBLICIDAD Y MARKETING",cod:"BUZPL",desc:"BUZO PAOLUCCI RACE GUNS NEGRO TODOS LOS TALLES",precio:26382.48,sugerido:35616.35},
+  {cat:"PUBLICIDAD Y MARKETING",cod:"EXHIB004",desc:"EXHIBIDOR PARA ESCAPES DE ACERO",precio:80000,sugerido:108000},
+  {cat:"PUBLICIDAD Y MARKETING",cod:"LLAVERO",desc:"LLAVERO PAOLUCCI",precio:1552.36,sugerido:2095.68},
+];
+
+const CATS = [...new Set(PRODUCTS.map(p=>p.cat))];
+const MARCAS = ["HONDA","YAMAHA","BAJAJ","MOTOMEL","SUZUKI","KTM","VELOSERIES","KARTING"];
+let activeTab = "TODOS";
+let quantities = {};
+
+// ── UTILS ──
+function fmt(n){return '$'+Math.round(n).toLocaleString('es-AR');}
+function safeId(cod){return 'p_'+cod.replace(/[^a-zA-Z0-9]/g,'_');}
+
+// ── INIT ──
+function init(){
+  // Tabs
+  const wrap = document.getElementById('tabsWrap');
+  ['TODOS',...CATS].forEach(t=>{
+    const b = document.createElement('button');
+    b.className='tab-btn'+(t==='TODOS'?' active':'');
+    b.textContent=t;
+    b.onclick=()=>setTab(t);
+    wrap.appendChild(b);
+  });
+  // Marcas
+  const sel = document.getElementById('filterMarca');
+  MARCAS.forEach(m=>{
+    const o=document.createElement('option');
+    o.value=m;o.textContent=m;sel.appendChild(o);
+  });
+  renderProducts();
+  updateCartUI();
+  // Show FAB on mobile
+  showFabIfNeeded();
+}
+
+function showFabIfNeeded(){
+  const fab = document.getElementById('cartFab');
+  if(window.innerWidth < 768) fab.style.display='flex';
+}
+window.addEventListener('resize',showFabIfNeeded);
+
+function setTab(t){
+  activeTab=t;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.textContent===t));
+  renderProducts();
+}
+
+// ── RENDER PRODUCTS ──
+function renderProducts(){
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const marca = document.getElementById('filterMarca').value.toUpperCase();
+  let filtered = PRODUCTS.filter(p=>{
+    const matchTab = activeTab==='TODOS'||p.cat===activeTab;
+    const matchMarca = !marca||p.cat===marca;
+    const matchQ = !q||p.cod.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q);
+    return matchTab&&matchMarca&&matchQ;
+  });
+  document.getElementById('productCount').textContent=filtered.length+' items';
+  const wrap = document.getElementById('productsWrap');
+  wrap.innerHTML='';
+  if(!filtered.length){
+    wrap.innerHTML='<div class="empty-state">No se encontraron productos.</div>';return;
+  }
+  const groups={};
+  filtered.forEach(p=>{if(!groups[p.cat])groups[p.cat]=[];groups[p.cat].push(p);});
+  Object.entries(groups).forEach(([cat,prods])=>{
+    if(activeTab==='TODOS'||filtered.length!==prods.length){
+      const h=document.createElement('div');h.className='cat-header';h.textContent=cat;wrap.appendChild(h);
+    }
+    prods.forEach((p,i)=>{
+      const card=document.createElement('div');
+      card.className='prod-card';
+      if(i===prods.length-1) card.style.borderRadius='0 0 6px 6px';
+      const qty=quantities[p.cod]||0;
+      const sub=qty*p.precio;
+      const tags=(p.inox?'<span class="inox-tag">INOX</span>':'')+
+                 (p.nuevo?'<span class="nuevo-tag">NUEVO</span>':'');
+      const sid=safeId(p.cod);
+      card.innerHTML=`
+        <div class="card-info">
+          <div class="card-cod">${p.cod}${tags}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-prices">
+            <div>
+              <div class="price-label">P. COMERCIO</div>
+              <div class="price-comercio">${fmt(p.precio)}</div>
+            </div>
+            <div>
+              <div class="price-label">P. SUGERIDO</div>
+              <div class="price-sug">${fmt(p.sugerido)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="qty-control">
+          <div class="qty-btns">
+            <button class="qty-btn" onclick="changeQty('${p.cod}',-1)">−</button>
+            <input type="number" class="qty-num" id="${sid}" value="${qty}" min="0"
+              oninput="setQty('${p.cod}',this.value)">
+            <button class="qty-btn" onclick="changeQty('${p.cod}',1)">+</button>
+          </div>
+          <div class="qty-sub" id="sub_${sid}">${sub>0?fmt(sub):''}</div>
+        </div>`;
+      wrap.appendChild(card);
+    });
+  });
+}
+
+// ── QTY ──
+function changeQty(cod,delta){
+  const n=Math.max(0,(quantities[cod]||0)+delta);
+  quantities[cod]=n;
+  const sid=safeId(cod);
+  const inp=document.getElementById(sid);
+  if(inp)inp.value=n;
+  const sub=document.getElementById('sub_'+sid);
+  const p=PRODUCTS.find(x=>x.cod===cod);
+  if(sub)sub.textContent=n>0?fmt(n*p.precio):'';
+  updateCartUI();
+}
+
+function setQty(cod,val){
+  const n=Math.max(0,parseInt(val)||0);
+  quantities[cod]=n;
+  const sid=safeId(cod);
+  const sub=document.getElementById('sub_'+sid);
+  const p=PRODUCTS.find(x=>x.cod===cod);
+  if(sub)sub.textContent=n>0?fmt(n*p.precio):'';
+  updateCartUI();
+}
+
+// ── CART UI ──
+function updateCartUI(){
+  const items=PRODUCTS.filter(p=>(quantities[p.cod]||0)>0);
+  const total=items.reduce((a,p)=>a+quantities[p.cod]*p.precio,0);
+  const units=items.reduce((a,p)=>a+quantities[p.cod],0);
+
+  // FAB badge
+  document.getElementById('fabBadge').textContent=units;
+  const fab=document.getElementById('cartFab');
+  fab.style.display=window.innerWidth<768?'flex':'none';
+
+  // Drawer items
+  const db=document.getElementById('drawerBody');
+  if(!items.length){
+    db.innerHTML='<div class="drawer-empty">Agregá productos con los botones + / −</div>';
+  } else {
+    db.innerHTML=items.map(p=>{
+      const q=quantities[p.cod];
+      return `<div class="cart-item">
+        <div class="ci-info">
+          <div class="ci-cod">${p.cod}</div>
+          <div class="ci-desc">${p.desc}</div>
+          <div class="ci-qty">× ${q} unid.</div>
+        </div>
+        <div class="ci-price">${fmt(q*p.precio)}</div>
+        <button class="ci-remove" onclick="removeItem('${p.cod}')">×</button>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('mobSumUnits').textContent=units+' unid.';
+  document.getElementById('mobSumTotal').textContent=fmt(total);
+  document.getElementById('mobGrandTotal').textContent=fmt(total);
+
+  // Sidebar desktop
+  const si=document.getElementById('sidebarItems');
+  const ss=document.getElementById('sidebarSummary');
+  if(!items.length){
+    si.innerHTML='<div class="sidebar-empty">Agregá productos con los botones + / −</div>';
+    if(ss)ss.style.display='none';
+  } else {
+    si.innerHTML=items.map(p=>{
+      const q=quantities[p.cod];
+      return `<div class="cart-item">
+        <div class="ci-info">
+          <div class="ci-cod">${p.cod}</div>
+          <div class="ci-desc">${p.desc}</div>
+          <div class="ci-qty">× ${q}</div>
+        </div>
+        <div class="ci-price">${fmt(q*p.precio)}</div>
+        <button class="ci-remove" onclick="removeItem('${p.cod}')">×</button>
+      </div>`;
+    }).join('');
+    if(ss){ss.style.display='block';}
+  }
+  if(document.getElementById('deskSumUnits'))document.getElementById('deskSumUnits').textContent=units+' unid.';
+  if(document.getElementById('deskSumTotal'))document.getElementById('deskSumTotal').textContent=fmt(total);
+  if(document.getElementById('deskGrandTotal'))document.getElementById('deskGrandTotal').textContent=fmt(total);
+}
+
+function removeItem(cod){
+  quantities[cod]=0;
+  const sid=safeId(cod);
+  const inp=document.getElementById(sid);
+  if(inp)inp.value=0;
+  const sub=document.getElementById('sub_'+sid);
+  if(sub)sub.textContent='';
+  updateCartUI();
+}
+
+function clearAll(){
+  quantities={};
+  renderProducts();
+  updateCartUI();
+}
+
+// ── DRAWER ──
+function openDrawer(){
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── MODAL ──
+function openModal(){
+  const items=PRODUCTS.filter(p=>(quantities[p.cod]||0)>0);
+  if(!items.length){alert('Agregá al menos un producto antes de continuar.');return;}
+  closeDrawer();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer();}});
+
+// ── WHATSAPP ──
+function sendWhatsApp(){
+  const items=PRODUCTS.filter(p=>(quantities[p.cod]||0)>0);
+  if(!items.length){alert('Agregá al menos un producto antes de enviar.');return;}
+  const total=items.reduce((a,p)=>a+quantities[p.cod]*p.precio,0);
+  const fecha=new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  let msg=`🏎️ *PEDIDO PAOLUCCI RACING*\n📅 Fecha: ${fecha}\n─────────────────────────\n`;
+  items.forEach(p=>{
+    const q=quantities[p.cod];
+    msg+=`▸ *${p.cod}*\n  ${p.desc}\n  Cant: ${q} × ${fmt(p.precio)} = *${fmt(q*p.precio)}*\n`;
+  });
+  msg+=`─────────────────────────\n💰 *TOTAL: ${fmt(total)}*\n_Lista Comercios Marzo 2026 (+35/40%)_`;
+  window.open(`https://wa.me/5493516148555?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ── DESCARGAR TXT ──
+function downloadTxt(){
+  const items=PRODUCTS.filter(p=>(quantities[p.cod]||0)>0);
+  if(!items.length)return;
+  const nombre=document.getElementById('mNombre').value||'Comercio';
+  const contacto=document.getElementById('mContacto').value||'';
+  const tel=document.getElementById('mTel').value||'';
+  const notas=document.getElementById('mNotas').value||'';
+  const total=items.reduce((a,p)=>a+quantities[p.cod]*p.precio,0);
+  const fecha=new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  let txt=`PAOLUCCI RACING – COTIZACIÓN PARA COMERCIOS\n${'='.repeat(50)}\nFecha: ${fecha}\nComercio: ${nombre}\n`;
+  if(contacto)txt+=`Contacto: ${contacto}\n`;
+  if(tel)txt+=`Teléfono: ${tel}\n`;
+  txt+=`${'─'.repeat(50)}\n\n`;
+  items.forEach(p=>{
+    const q=quantities[p.cod];
+    txt+=`${p.cod}\n${p.desc}\nCant: ${q} × ${fmt(p.precio)} = ${fmt(q*p.precio)}\n\n`;
+  });
+  txt+=`${'─'.repeat(50)}\nTOTAL: ${fmt(total)}\n`;
+  if(notas)txt+=`\nNOTAS:\n${notas}\n`;
+  txt+=`\nPaolucci Racing – www.paolucciracing.com.ar`;
+  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`cotizacion_paolucci_${nombre.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  closeModal();
+}
+
+// ── PRINT ──
+function printQuote(){
+  const items=PRODUCTS.filter(p=>(quantities[p.cod]||0)>0);
+  if(!items.length){alert('Agregá al menos un producto antes de imprimir.');return;}
+  const total=items.reduce((a,p)=>a+quantities[p.cod]*p.precio,0);
+  const fecha=new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const rows=items.map(p=>{
+    const q=quantities[p.cod];
+    return `<tr><td>${p.cod}</td><td>${p.desc}</td><td>${q}</td><td>${fmt(p.precio)}</td><td><strong>${fmt(q*p.precio)}</strong></td></tr>`;
+  }).join('');
+  document.getElementById('printArea').innerHTML=`
+    <div class="print-header"><h1 style="color:#D50000;font-size:22px;font-family:sans-serif">PAOLUCCI RACING</h1>
+    <p style="font-size:11px;color:#555;font-family:sans-serif">Cotización Comercios · ${fecha} · Lista Marzo 2026 (+35/40%)</p></div>
+    <table class="print-table"><thead><tr><th>CÓDIGO</th><th>DESCRIPCIÓN</th><th>CANT</th><th>P.UNIT</th><th>SUBTOTAL</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="print-total">TOTAL: ${fmt(total)}</div>
+    <p style="margin-top:20px;font-size:10px;color:#999;font-family:sans-serif">www.paolucciracing.com.ar</p>`;
+  window.print();
+}
+
+// ── SEARCH ──
+document.getElementById('searchInput').addEventListener('input',renderProducts);
+document.getElementById('filterMarca').addEventListener('change',()=>{
+  const m=document.getElementById('filterMarca').value;
+  if(m){activeTab='TODOS';document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.textContent==='TODOS'));}
+  renderProducts();
+});
+
+init();
+</script>
+</body>
+</html>
