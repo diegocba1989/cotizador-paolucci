@@ -21,6 +21,9 @@
   --blanco-suave: #EEEEEE;
   --amarillo: #FFD600;
   --verde-wa: #25D366;
+  --verde-ganancia: #00C853;
+  --verde-ganancia-bg: rgba(0,200,83,.08);
+  --verde-ganancia-borde: rgba(0,200,83,.25);
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
@@ -364,6 +367,26 @@ header{
 }
 
 /* Bottom padding so FAB doesn't cover last card */
+.ganancia-block{
+  margin-top:10px;padding:10px 14px;
+  background:var(--verde-ganancia-bg);
+  border:1px solid var(--verde-ganancia-borde);
+  border-radius:8px;
+  animation:fadeGreen .4s ease;
+}
+@keyframes fadeGreen{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ganancia-label{
+  font-size:10px;font-weight:700;letter-spacing:2px;color:var(--verde-ganancia);
+  text-transform:uppercase;font-family:"Barlow Condensed",sans-serif;
+  display:flex;align-items:center;gap:5px;margin-bottom:2px;
+}
+.ganancia-label svg{width:13px;height:13px;flex-shrink:0;}
+.ganancia-amount{
+  font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:1.5px;
+  color:var(--verde-ganancia);text-shadow:0 0 12px rgba(0,200,83,.35);
+  line-height:1;
+}
+.ganancia-sub{font-size:10px;color:var(--verde-ganancia);opacity:.7;margin-top:1px;}
 .bottom-space{height:90px;}
 
 /* ── DESKTOP (≥768px) ── */
@@ -482,6 +505,14 @@ header{
       <div class="sidebar-total">
         <div class="sidebar-total-label">Total a Pagar</div>
         <div class="sidebar-total-amount" id="deskGrandTotal">$0</div>
+        <div class="ganancia-block" id="deskGananciaBlock" style="display:none">
+          <div class="ganancia-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            Ganancia estimada (~40%)
+          </div>
+          <div class="ganancia-amount" id="deskGananciaAmount">$0</div>
+          <div class="ganancia-sub">Sobre precio sugerido al público</div>
+        </div>
       </div>
     </div>
     <div class="sidebar-actions">
@@ -529,6 +560,14 @@ header{
     <div class="drawer-total-row"><span class="drawer-total-label">Total comercio</span><span class="drawer-total-val" id="mobSumTotal">$0</span></div>
     <div class="drawer-grand-label">Total a Pagar</div>
     <div class="drawer-grand-amount" id="mobGrandTotal">$0</div>
+    <div class="ganancia-block" id="mobGananciaBlock" style="display:none">
+      <div class="ganancia-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Ganancia estimada del comercio (~40%)
+      </div>
+      <div class="ganancia-amount" id="mobGananciaAmount">$0</div>
+      <div class="ganancia-sub">Sobre precio sugerido al público</div>
+    </div>
   </div>
   <div class="drawer-actions">
     <button class="btn-whatsapp" onclick="sendWhatsApp()">
@@ -582,7 +621,8 @@ const PRODUCTS = [
   {cat:"PWR LÍNEA ECONÓMICA",cod:"EM110PWR12-D",desc:"ESCAPE PWR CROMO LINEA ECONOMICA PAOLUCCI (MISMA COMPATIBILIDAD QUE 110ST1)",precio:59200.71,sugerido:79920.96},
   {cat:"PWR LÍNEA ECONÓMICA",cod:"EM150CGPWR12-D",desc:"ESCAPE PWR ECONOMICO PARA TITAN",precio:69377.77,sugerido:93659.98},
   {cat:"PWR LÍNEA ECONÓMICA",cod:"EM150RXPWR12-D",desc:"ESCAPE PWR ECONOMICO PARA VARILLEROS",precio:69377.77,sugerido:93659.98},
-  {cat:"KITS DE POTENCIACIÓN",cod:"KIT110-01",desc:"KIT 110 POTENCIADO – CODO ADMISION + FILTRO + CARBURADOR",precio:99900,sugerido:137500,nuevo:true},
+  {cat:"KITS DE POTENCIACIÓN",cod:"KIT110-01",desc:"KIT 110 POTENCIADO – CODO ADMISION + FILTRO + CARBURADOR",precio:89900,sugerido:125860,nuevo:true},
+  {cat:"KITS DE POTENCIACIÓN",cod:"TA110-01",desc:"CODO ADMISION 110",precio:15000,sugerido:21000,nuevo:true},
   {cat:"HONDA",cod:"EM110P12-D",desc:"ESCAPE 110 STAGE1 CROMO PAOLUCCI COMPETICION",precio:98124.3,sugerido:132467.8},
   {cat:"HONDA",cod:"EM110P13-SAZ",desc:"ESCAPE 110 STAGE1 STYLE",precio:106562,sugerido:143858.7,nuevo:true},
   {cat:"HONDA",cod:"EM110P12-C+140",desc:"PAOLUCCI 110CC LIBRE +140CC ST1 CROMO",precio:99995.92,sugerido:134994.49},
@@ -917,6 +957,20 @@ function updateCartUI(){
   if(document.getElementById('deskSumUnits'))document.getElementById('deskSumUnits').textContent=units+' unid.';
   if(document.getElementById('deskSumTotal'))document.getElementById('deskSumTotal').textContent=fmt(total);
   if(document.getElementById('deskGrandTotal'))document.getElementById('deskGrandTotal').textContent=fmt(total);
+
+  // Ganancia estimada (solo si total > 700000)
+  const UMBRAL = 700000;
+  const ganancia = items.reduce((a,p)=>a+quantities[p.cod]*(p.sugerido-p.precio),0);
+  const mostrarGanancia = total >= UMBRAL && items.length > 0;
+
+  ['mob','desk'].forEach(prefix=>{
+    const block = document.getElementById(prefix+'GananciaBlock');
+    const amountEl = document.getElementById(prefix+'GananciaAmount');
+    if(block){
+      block.style.display = mostrarGanancia ? 'block' : 'none';
+      if(amountEl) amountEl.textContent = fmt(ganancia);
+    }
+  });
 }
 
 function removeItem(cod){
