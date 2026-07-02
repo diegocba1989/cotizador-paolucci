@@ -451,7 +451,7 @@ header{
       <div class="logo-hex">PR</div>
       <div class="logo-text">
         <h1>PAOLUCCI RACING</h1>
-        <p>Cotizador · Comercios · Marzo 2026</p>
+        <p>Cotizador · Comercios · Actualizado 2026</p>
       </div>
     </div>
     <div class="header-badge">+35/40%</div>
@@ -614,15 +614,19 @@ header{
 const PRODUCTS = [
   {cat:"ORIGINALES / POTENCIADO",cod:"EM110OP",desc:"ESCAPE ORIGINAL PAOLUCCI 110 POTENCIADO SILENT GUNS CROMADO",precio:89066.54,sugerido:120239.83},
   {cat:"ORIGINALES / POTENCIADO",cod:"EM110OP-P",desc:"ESCAPE ORIG. PAOLUCCI 110 POTENCIADO SILENT GUNS PINTADO NEGRO",precio:75000,sugerido:101250,nuevo:true},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM110OWAVES",desc:"ESCAPE ORIGINAL PAOLUCCI PARA WAVE-S POTENCIADO SILENT GUNS CROMADO",precio:89067,sugerido:120240,nuevo:false},
+  {cat:"ORIGINALES / POTENCIADO",cod:"EM110OWAVES-P",desc:"ESCAPE ORIG. PAOLUCCI PARA WAVE-S POTENCIADO SILENT GUNS - PINTADO NEGRO",precio:75000,sugerido:101250,nuevo:true},
   {cat:"ORIGINALES / POTENCIADO",cod:"EM150ORX",desc:"ESCAPE ORIGINAL PAOLUCCI 150 RX POTENCIADO SILENT GUNS CROMADO",precio:96955.62,sugerido:130890.08},
   {cat:"ORIGINALES / POTENCIADO",cod:"EM150ORX-P",desc:"ESCAPE ORIG. PAOLUCCI 150 RX POTENCIADO SILENT GUNS PINTADO NEGRO",precio:81956,sugerido:110640.6,nuevo:true},
   {cat:"ORIGINALES / POTENCIADO",cod:"EM150OCG",desc:"ESCAPE ORIGINAL PAOLUCCI CG 150 POTENCIADO SILENT GUNS CROMADO",precio:91649,sugerido:123726.15},
   {cat:"ORIGINALES / POTENCIADO",cod:"EM150OCG-P",desc:"ESCAPE ORIG. PAOLUCCI CG 150 POTENCIADO SILENT GUNS PINTADO NEGRO",precio:78649,sugerido:106176.15,nuevo:true},
+  {cat:"KORZE",cod:"EM500KRZ-KW500-FS",desc:"ESCAPE FULL SYSTEM Z400/500 – FIBRA CARBONO – INOX",precio:680000,sugerido:952000,nuevo:true,inox:true},
+  {cat:"KORZE",cod:"EM500KRZ-KW500-SO",desc:"SLIP ON Z400/500 – FIBRA CARBONO – INOX",precio:405000,sugerido:567000,nuevo:true,inox:true},
   {cat:"PWR LÍNEA ECONÓMICA",cod:"EM110PWR12-D",desc:"ESCAPE PWR CROMO LINEA ECONOMICA PAOLUCCI (MISMA COMPATIBILIDAD QUE 110ST1)",precio:59200.71,sugerido:79920.96},
   {cat:"PWR LÍNEA ECONÓMICA",cod:"EM150CGPWR12-D",desc:"ESCAPE PWR ECONOMICO PARA TITAN",precio:69377.77,sugerido:93659.98},
   {cat:"PWR LÍNEA ECONÓMICA",cod:"EM150RXPWR12-D",desc:"ESCAPE PWR ECONOMICO PARA VARILLEROS",precio:69377.77,sugerido:93659.98},
   {cat:"KITS DE POTENCIACIÓN",cod:"KIT110-01",desc:"KIT 110 POTENCIADO – CODO ADMISION + FILTRO + CARBURADOR",precio:89900,sugerido:125860,nuevo:true},
-  {cat:"KITS DE POTENCIACIÓN",cod:"TA110-01",desc:"CODO ADMISION 110",precio:15000,sugerido:21000,nuevo:true},
+  {cat:"KITS DE POTENCIACIÓN",cod:"TA110-01",desc:"CODO ADMISION 110",precio:15005,sugerido:21007,nuevo:true},
   {cat:"HONDA",cod:"EM110P12-D",desc:"ESCAPE 110 STAGE1 CROMO PAOLUCCI COMPETICION",precio:98124.3,sugerido:132467.8},
   {cat:"HONDA",cod:"EM110P13-SAZ",desc:"ESCAPE 110 STAGE1 STYLE",precio:106562,sugerido:143858.7,nuevo:true},
   {cat:"HONDA",cod:"EM110P12-C+140",desc:"PAOLUCCI 110CC LIBRE +140CC ST1 CROMO",precio:99995.92,sugerido:134994.49},
@@ -657,7 +661,7 @@ const PRODUCTS = [
   {cat:"HONDA",cod:"EM250CBX23-SAZ",desc:"HONDA TWISTER CBX 250CC ST2 STYLE",precio:155235.8,sugerido:209568.33},
   {cat:"HONDA",cod:"EM250CBX32-D",desc:"HONDA TWISTER CBX 250CC ST3 CROMO",precio:165947.46,sugerido:224029.06},
   {cat:"HONDA",cod:"EM250CBX33-SAZ",desc:"HONDA TWISTER CBX 250CC ST3 STYLE",precio:174725.45,sugerido:235879.35},
-  {cat:"HONDA",cod:"EM250CBX23-C+290RO",desc:"HONDA TWISTER CBX 250CC (LIBRE +290CC) ST2 STYLE",precio:177376.82,sugerido:239458.7},
+  {cat:"HONDA",cod:"EM250TW23-C+290RO",desc:"HONDA TWISTER CBX 250CC (LIBRE +290CC) ST2 STYLE",precio:177377,sugerido:239459},
   {cat:"HONDA",cod:"EM250CBX-PIC",desc:"HONDA TWISTER CBX 250CC CORTO PICADAS CROMO",precio:88484.41,sugerido:119453.95},
   {cat:"HONDA",cod:"EM250NEWCB22-D",desc:"HONDA NEW TWISTER CB 250CC ST2 CROMO",precio:148629.79,sugerido:200650.22},
   {cat:"HONDA",cod:"EM250NEWCB32-D",desc:"HONDA NEW TWISTER CB 250CC ST3 CROMO",precio:174487.13,sugerido:235557.62},
@@ -673,6 +677,7 @@ const PRODUCTS = [
   {cat:"HONDA",cod:"EM300TXR23-SUPAZ",desc:"HONDA XR TORNADO 300CC POR ARRIBA ST2 STYLE",precio:238956.69,sugerido:322591.53},
   {cat:"HONDA",cod:"EM400HFALCON33-SAZ",desc:"HONDA FALCON 400CC ST3 STYLE",precio:249365.5,sugerido:336643.42},
   {cat:"HONDA",cod:"EM230CRF24-CGR",desc:"CRF 230 INOX COMPETICION STAGE 2 GRIS ★ A pedido – demora 30 días",precio:284746.81,sugerido:384408.19,inox:true},
+  {cat:"VARILLEROS",cod:"EM150RX-PIC",desc:"CUERNO ESCAPE PICADAS PARA VARILLEROS",precio:77617.9,sugerido:104784.16,nuevo:true},
   {cat:"VARILLEROS",cod:"EM150RX12-D",desc:"ZANELLA RX 150CC ST1 CROMO (VARILLERO)",precio:102937.14,sugerido:138965.14},
   {cat:"VARILLEROS",cod:"EM150RX22-D",desc:"ZANELLA RX 150CC ST2 CROMO (VARILLERO)",precio:118946.12,sugerido:160577.26},
   {cat:"VARILLEROS",cod:"EM150RX23-SAZ",desc:"ZANELLA RX 150CC ST2 STYLE (VARILLERO)",precio:133223.93,sugerido:179852.31},
@@ -720,7 +725,6 @@ const PRODUCTS = [
   {cat:"MOTOMEL",cod:"EM150SKUA22-DDOWN",desc:"MOTOMEL SKUA 150CC POR ABAJO FULL SYSTEM ST2 CROMO",precio:113736.33,sugerido:153544.04},
   {cat:"MOTOMEL",cod:"EM150SKUA23-SDOWNAZ",desc:"MOTOMEL SKUA 150CC POR ABAJO FULL SYSTEM ST2 STYLE",precio:119412.23,sugerido:161206.51},
   {cat:"SUZUKI",cod:"EM150GIXXER22-D",desc:"SUZUKI GIXXER 150CC ST2 CROMO",precio:137328.24,sugerido:185393.13},
-  {cat:"KTM",cod:"EM200KTM24-FSONGR",desc:"KTM 200 FULL INOX",precio:411884.49,sugerido:556044.06,inox:true},
   {cat:"KTM",cod:"EM390KTMADV24-SONGR",desc:"KTM ADVENTURE 390 SLIP ON ST2 INOX",precio:224238.11,sugerido:302721.45,inox:true},
   {cat:"KTM",cod:"EM390KTMN24-FSONGR",desc:"KTM NAKED 390 ST2 INOX FULL RACING SBK",precio:485849.24,sugerido:655896.48,inox:true},
   {cat:"VELOSERIES",cod:"TWSBK",desc:"ESCAPE TWISTER CAMPEON SBK 2022",precio:218440.2,sugerido:294894.27},
@@ -751,16 +755,16 @@ const PRODUCTS = [
   {cat:"FILTROS BMB",cod:"MAA0120006",desc:"FILTRO BMB ROUSER 135",precio:11210.02,sugerido:15133.52},
   {cat:"FILTROS BMB",cod:"MAA0200015",desc:"FILTRO BMB YAMAHA MT-03 MOD.2006-2012 / XT660R",precio:32278.88,sugerido:43576.49},
   {cat:"ACCESORIOS",cod:"TAPTENAZ",desc:"TAPA ESTIRA CADENA HONDA TORNADO/TWISTER CBX",precio:29037.63,sugerido:39200.8},
-  {cat:"ACCESORIOS",cod:"ABZCOMPCA250",desc:"ABRAZADERA COMPLETA CB250",precio:11088.27,sugerido:14969.17},
+  {cat:"ACCESORIOS",cod:"ABZCOMPCB250",desc:"ABRAZADERA COMPLETA CB250",precio:11088.27,sugerido:14969.17},
   {cat:"ACCESORIOS",cod:"ABZCOMPTOR",desc:"ABRAZADERA COMPLETA TORNADO",precio:11088.27,sugerido:14969.17},
   {cat:"ACCESORIOS",cod:"ABZCOMPXTZ",desc:"SOPORTE COMPLETO XTZ",precio:11088.27,sugerido:14969.17},
-  {cat:"ACCESORIOS",cod:"LANA2",desc:"LANA DE VIDRIO STAGE 2 – 0,5 KG",precio:15311.78,sugerido:20670.9},
-  {cat:"ACCESORIOS",cod:"LANA3",desc:"LANA DE VIDRIO STAGE 3 – 1 KG",precio:25539.49,sugerido:34478.32},
+  {cat:"ACCESORIOS",cod:"LANA2",desc:"LANA DE VIDRIO STAGE 2 – 0,5 KG",precio:18000,sugerido:24300},
+  {cat:"ACCESORIOS",cod:"LANA3",desc:"LANA DE VIDRIO STAGE 3 – 1 KG",precio:28000,sugerido:37800},
   {cat:"ACCESORIOS",cod:"SOPCOMP110",desc:"SOPORTE COMPLETO 110",precio:6652.96,sugerido:8981.5},
   {cat:"ACCESORIOS",cod:"SOPCOMPFALCON",desc:"SOPORTE COMPLETO FALCON",precio:6652.96,sugerido:8981.5},
   {cat:"ACCESORIOS",cod:"SOPCOMPRX150",desc:"SOPORTE COMPLETO RX150",precio:13305.93,sugerido:17963},
   {cat:"ACCESORIOS",cod:"SOPCOMPTITAN",desc:"SOPORTE COMPLETO TITAN",precio:7761.79,sugerido:10478.42},
-  {cat:"ACCESORIOS",cod:"SOPCOMPTOR290",desc:"SOPORTE COMPLETO TORNADO +290",precio:13305.93,sugerido:17963},
+  {cat:"ACCESORIOS",cod:"SOPCOMPTOR+290",desc:"SOPORTE COMPLETO TORNADO +290",precio:13305.93,sugerido:17963},
   {cat:"ACCESORIOS",cod:"SOPCOMPXR150XA",desc:"SOPORTE COMPLETO XR150 POR ABAJO",precio:13305.93,sugerido:17963},
   {cat:"ACCESORIOS",cod:"SOR02",desc:"SORDINA PAVONADA (NEGRA)",precio:19162.3,sugerido:25869.1},
   {cat:"ACCESORIOS",cod:"SOR03",desc:"SORDINA TAPA ESTAMPADA PAVONADA",precio:19162.3,sugerido:25869.1},
@@ -774,7 +778,7 @@ const PRODUCTS = [
 ];
 
 const CATS = [...new Set(PRODUCTS.map(p=>p.cat))];
-const MARCAS = ["HONDA","YAMAHA","BAJAJ","MOTOMEL","SUZUKI","KTM","VELOSERIES","KARTING"];
+const MARCAS = ["HONDA","YAMAHA","BAJAJ","MOTOMEL","SUZUKI","KTM","VELOSERIES","KARTING","KORZE"];
 let activeTab = "TODOS";
 let quantities = {};
 
@@ -1027,7 +1031,7 @@ function sendWhatsApp(){
     const q=quantities[p.cod];
     msg+=`▸ *${p.cod}*\n  ${p.desc}\n  Cant: ${q} × ${fmt(p.precio)} = *${fmt(q*p.precio)}*\n`;
   });
-  msg+=`─────────────────────────\n💰 *TOTAL: ${fmt(total)}*\n_Lista Comercios Marzo 2026 (+35/40%)_`;
+  msg+=`─────────────────────────\n💰 *TOTAL: ${fmt(total)}*\n_Lista Comercios Actualizada (+35/40%)_`;
   window.open(`https://wa.me/5493516148555?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
